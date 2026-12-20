@@ -6,7 +6,7 @@
   "use strict";
 
   var CFG = window.SITE_CONFIG || {};
-  var DEFAULT_BRAND = "선불폰 개통 안내";
+  var DEFAULT_BRAND = "선불폰 스튜디오";
   var DEFAULT_SITE_URL = "https://youme486.github.io/ppstudio/";
   var DEFAULT_TITLE_TAIL = "미납·연체 있어도 비대면 5분 개통";
 

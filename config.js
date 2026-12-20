@@ -25,7 +25,7 @@
    ============================================================ */
 
 window.SITE_CONFIG = {
-  brandName: "선불폰 개통 안내",
+  brandName: "선불폰 스튜디오",
   siteUrl: "https://youme486.github.io/ppstudio/",
 
   kakaoUrl: "",
