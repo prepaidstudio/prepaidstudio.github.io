@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   brandName: "선불폰 스튜디오",
   siteUrl: "https://youme486.github.io/ppstudio/",
 
-  kakaoUrl: "",
+  kakaoUrl: "https://open.kakao.com/o/s1f8nohf",
   phoneNumber: "",
 
   selfOpenUrl: "https://www.n-telecom.co.kr/ume/view/open/selfopen_explain.aspx",
