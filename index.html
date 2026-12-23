@@ -282,7 +282,7 @@
 
     /* 1. 첫 화면 */
     .hero-section {
-      margin: 2px 16px 0;
+      margin: 2px 16px 20px;
       padding: 20px 18px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -432,14 +432,17 @@
       color: #51637A;
     }
 
-    .steps-list li > .step-note {
-      display: block;
-      margin-top: 1px;
-      font-size: 10px;
+    .steps-note {
+      margin: 9px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed #C9DCF8;
+      font-size: 10.6px;
       line-height: 1.4;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      color: var(--ink-3);
+      text-align: center;
+      color: #51637A;
+      white-space: nowrap;
     }
 
     /* 주말·공휴일 당일 개통 강조 배너 */
@@ -1001,7 +1004,7 @@
       .hero-steps { padding: 12px 11px 13px; }
       .steps-list { gap: 6px; }
       .steps-list li > .step-desc { font-size: 10.4px; }
-      .steps-list li > .step-note { font-size: 9.4px; }
+      .steps-note { font-size: 9.6px; }
       .sticky-cta a { font-size: 14px; }
     }
 
@@ -1070,7 +1073,7 @@
       .step-num { grid-row: 1 / span 3; align-self: start; width: 26px; height: 26px; font-size: 13px; }
       .steps-list li strong { font-size: 16px; }
       .steps-list li > .step-desc { font-size: 13.5px; line-height: 1.5; }
-      .steps-list li > .step-note { font-size: 12px; line-height: 1.45; }
+      .steps-note { margin-top: 14px; padding-top: 12px; font-size: 12px; line-height: 1.45; }
       .hero-banner { margin-bottom: 14px; padding: 13px 16px; gap: 12px; border-radius: 15px; }
       .hero-banner-dot { width: 9px; height: 9px; }
       .hero-banner-copy strong { font-size: 15px; }
@@ -1178,7 +1181,11 @@
         </li>
         <li>
           <span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <span><strong>쓰던 폰·번호 그대로</strong> 유심만 개통</span>
+          <span><strong>쓰던 폰 그대로</strong> 유심만 개통</span>
+        </li>
+        <li>
+          <span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>정상 이용 중이면 <strong>쓰던 번호 그대로</strong> 이동 가능</span>
         </li>
         <li>
           <span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -1203,7 +1210,6 @@
             <span class="step-num">1</span>
             <strong>유심 준비</strong>
             <span class="step-desc">편의점·다이소<br class="mo-only"> 유심 또는 eSIM</span>
-            <span class="step-note">개통 후 배송받기도 가능합니다</span>
           </li>
           <li>
             <span class="step-num">2</span>
@@ -1216,6 +1222,7 @@
             <span class="step-desc">승인되면 바로 사용,<br class="mo-only"> 보통 5분</span>
           </li>
         </ol>
+        <p class="steps-note">개통 후 배송받기도 가능합니다</p>
       </div>
     </div>
   </section>
