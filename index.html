@@ -440,18 +440,18 @@
       line-height: 1.4;
       font-weight: 600;
       letter-spacing: -0.02em;
-      text-align: center;
+      text-align: left;
       color: #51637A;
       white-space: nowrap;
     }
 
-    /* 주말·공휴일 당일 개통 강조 배너 */
+    /* 신규개통·운영시간 강조 배너 (1줄) */
     .hero-banner {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin: 0 0 10px;
-      padding: 10px 13px;
+      padding: 10px 11px;
       background: linear-gradient(180deg, #F4F8FF 0%, #EBF3FF 100%);
       border: 1px solid var(--brand-line);
       border-radius: 13px;
@@ -482,15 +482,16 @@
 
     .hero-banner-copy {
       display: flex;
-      flex-direction: column;
-      gap: 1px;
+      align-items: baseline;
+      gap: 5px;
       min-width: 0;
+      white-space: nowrap;
     }
 
     .hero-banner-copy strong {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       line-height: 1.3;
       color: var(--ink);
     }
@@ -498,7 +499,7 @@
     .hero-banner-time {
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       line-height: 1.35;
       color: var(--brand-dark);
       font-variant-numeric: tabular-nums;
@@ -1005,6 +1006,10 @@
       .steps-list { gap: 6px; }
       .steps-list li > .step-desc { font-size: 10.4px; }
       .steps-note { font-size: 9.6px; }
+      .hero-banner { padding: 9px 8px; gap: 5px; }
+      .hero-banner-copy { gap: 4px; }
+      .hero-banner-copy strong { font-size: 10.8px; }
+      .hero-banner-time { font-size: 9.9px; }
       .sticky-cta a { font-size: 14px; }
     }
 
@@ -1074,10 +1079,11 @@
       .steps-list li strong { font-size: 16px; }
       .steps-list li > .step-desc { font-size: 13.5px; line-height: 1.5; }
       .steps-note { margin-top: 14px; padding-top: 12px; font-size: 12px; line-height: 1.45; }
-      .hero-banner { margin-bottom: 14px; padding: 13px 16px; gap: 12px; border-radius: 15px; }
+      .hero-banner { margin-bottom: 14px; padding: 13px 14px; gap: 9px; border-radius: 15px; }
       .hero-banner-dot { width: 9px; height: 9px; }
-      .hero-banner-copy strong { font-size: 15px; }
-      .hero-banner-time { font-size: 13px; }
+      .hero-banner-copy { gap: 6px; }
+      .hero-banner-copy strong { font-size: 14px; }
+      .hero-banner-time { font-size: 12.5px; }
 
       .method-section { padding: 64px 24px 60px; }
       .method-section h2,
@@ -1198,8 +1204,8 @@
       <div class="hero-banner" role="note">
         <span class="hero-banner-dot" aria-hidden="true"></span>
         <span class="hero-banner-copy">
-          <strong>주말·공휴일도 당일 개통</strong>
-          <span class="hero-banner-time">신규개통(번호새로) 매일 08:00~21:50</span>
+          <strong>신규개통(번호새로)</strong>
+          <span class="hero-banner-time">08:00~21:50 · 365일 연중무휴</span>
         </span>
       </div>
 
