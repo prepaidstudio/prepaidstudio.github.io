@@ -10,9 +10,11 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 페이지 본체 (디자인·문구·구조화 데이터) |
+| `index.html` | 메인 페이지 본체 (디자인·문구·구조화 데이터) |
+| `guide/index.html` | `선불폰 개통방법` 키워드 전용 가이드 페이지 (`/ppstudio/guide/`) |
+| `esim/index.html` | `선불폰 eSIM 개통` 키워드 전용 가이드 페이지 (`/ppstudio/esim/`) |
 | `config.js` | ★ 브랜드명·연락처·링크 설정 — 새 이름으로 뿌릴 때 여기만 바꿈 |
-| `app.js` | `config.js` 값을 화면·버튼·구조화 데이터에 반영 |
+| `app.js` | `config.js` 값을 화면·버튼·구조화 데이터에 반영 (하위 페이지는 `body[data-title-tail]`로 제목 뒷부분 지정) |
 | `assets/` | 채널 로고(`logo.jpg`), 인증 마크(`nt-approval.jpg`), SNS 미리보기(`og-image.png`), 파비콘(`favicon.png`·`apple-touch-icon.png`) |
 | `robots.txt` / `sitemap.xml` | 검색엔진·AI 크롤러(OAI-SearchBot, GPTBot, Google-Extended 등) 허용 + 사이트맵 |
 

@@ -18,7 +18,17 @@
   var siteUrl = text(CFG.siteUrl) || (location.origin + location.pathname);
   if (siteUrl.charAt(siteUrl.length - 1) !== "/") siteUrl += "/";
 
-  var fullTitle = brand + " | " + DEFAULT_TITLE_TAIL;
+  /* 하위 페이지(guide/, esim/)는 body 의 data-title-tail 로 제목 뒷부분을 정합니다. */
+  var titleTail = text(document.body && document.body.getAttribute("data-title-tail")) || DEFAULT_TITLE_TAIL;
+  var fullTitle = brand + " | " + titleTail;
+
+  /* canonical 에 적힌 하위 경로(guide/, esim/ 등)는 그대로 두고 사이트 주소만 바꿔 끼웁니다. */
+  var canonicalEl = document.querySelector('link[rel="canonical"]');
+  var canonicalHref = canonicalEl ? text(canonicalEl.getAttribute("href")) : "";
+  var pagePath = "";
+  if (canonicalHref.indexOf(DEFAULT_SITE_URL) === 0) pagePath = canonicalHref.slice(DEFAULT_SITE_URL.length);
+  else if (canonicalHref.indexOf(siteUrl) === 0) pagePath = canonicalHref.slice(siteUrl.length);
+  var pageUrl = siteUrl + pagePath;
 
   /* ---------- 작은 안내 토스트 ---------- */
   var toastTimer = null;
@@ -46,8 +56,8 @@
     setMeta('meta[name="twitter:title"]', fullTitle);
 
     var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", siteUrl);
-    setMeta('meta[property="og:url"]', siteUrl);
+    if (canonical) canonical.setAttribute("href", pageUrl);
+    setMeta('meta[property="og:url"]', pageUrl);
 
     var ogImage = siteUrl + "assets/og-image.png";
     setMeta('meta[property="og:image"]', ogImage);
