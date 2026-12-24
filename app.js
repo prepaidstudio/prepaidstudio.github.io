@@ -236,10 +236,58 @@
     }
   }
 
+  /* ---------- 7) GA4 버튼 클릭 이벤트 추적 ---------- */
+  function trackEvent(name, params) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, params || {});
+  }
+
+  function trackPage() {
+    var clean = pagePath.replace(/\/$/, "");
+    return clean || "home";
+  }
+
+  function linkLocation(el) {
+    if (el.closest && el.closest(".sticky-cta")) return "sticky";
+    if (el.closest && el.closest(".red-card")) return "branch_card";
+    if (el.closest && el.closest(".green-card")) return "method_card";
+    return "body";
+  }
+
+  function bindClickTracking(el, eventName, extra) {
+    el.addEventListener("click", function () {
+      var params = {
+        location: linkLocation(el),
+        page: trackPage(),
+        link_text: text(el.textContent).replace(/\s+/g, " ").slice(0, 60)
+      };
+      if (extra) {
+        Object.keys(extra).forEach(function (k) { params[k] = extra[k]; });
+      }
+      trackEvent(eventName, params);
+    });
+  }
+
+  function applyTracking() {
+    /* data-kakao 중 '지점 안내받기' 버튼은 branch_guide_click 으로 따로 집계합니다. */
+    qsa("[data-kakao]").forEach(function (el) {
+      if (text(el.textContent).indexOf("지점") !== -1) {
+        bindClickTracking(el, "branch_guide_click", { channel: "kakao" });
+      } else {
+        bindClickTracking(el, "kakao_click");
+      }
+    });
+
+    qsa("[data-self]").forEach(function (el) {
+      bindClickTracking(el, "self_open_click");
+    });
+  }
+
   applyBrand();
   applyStructuredData();
   applyLinks();
   applyVideo();
   applyApproval();
   applyBusiness();
+  applyTracking();
 })();
