@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://youme486.github.io/ppstudio/sitemap.xml
+Sitemap: https://prepaidstudio.github.io/sitemap.xml

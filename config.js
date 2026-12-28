@@ -26,7 +26,7 @@
 
 window.SITE_CONFIG = {
   brandName: "선불폰 스튜디오",
-  siteUrl: "https://youme486.github.io/ppstudio/",
+  siteUrl: "https://prepaidstudio.github.io/",
 
   kakaoUrl: "https://open.kakao.com/o/s1f8nohf",
   phoneNumber: "",
