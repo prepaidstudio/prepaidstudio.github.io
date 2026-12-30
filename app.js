@@ -8,7 +8,7 @@
   var CFG = window.SITE_CONFIG || {};
   var DEFAULT_BRAND = "선불폰 스튜디오";
   var DEFAULT_SITE_URL = "https://prepaidstudio.github.io/";
-  var DEFAULT_TITLE_TAIL = "미납·연체 있어도 비대면 5분 개통";
+  var DEFAULT_TITLE_TAIL = "선불폰 미납연체 개통 · 신불자 본인명의 셀프개통";
 
   function text(v) { return (v == null ? "" : String(v)).trim(); }
   function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -20,7 +20,7 @@
 
   /* 하위 페이지(guide/, esim/)는 body 의 data-title-tail 로 제목 뒷부분을 정합니다. */
   var titleTail = text(document.body && document.body.getAttribute("data-title-tail")) || DEFAULT_TITLE_TAIL;
-  var fullTitle = brand + " | " + titleTail;
+  var fullTitle = titleTail + " | " + brand;
 
   /* canonical 에 적힌 하위 경로(guide/, esim/ 등)는 그대로 두고 사이트 주소만 바꿔 끼웁니다. */
   var canonicalEl = document.querySelector('link[rel="canonical"]');
